@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" style="--accent:#c2410c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPP & OAS Timing · Free Open-Source Calculator</title>
+<meta name="description" content="Take CPP at 60, 65 or 70? Break-even ages and lifetime totals, side by side.">
+<meta property="og:title" content="CPP & OAS Timing">
+<meta property="og:description" content="Take CPP at 60, 65 or 70? Break-even ages and lifetime totals, side by side.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/cpp-oas-timing/">
+<meta property="og:image" content="https://essa-shakeel.github.io/cpp-oas-timing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/cpp-oas-timing/assets/og.png">
+<meta name="theme-color" content="#c2410c">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#61 · Canadian Tax & Accounts</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/cpp-oas-timing">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>CPP & OAS Timing</h1>
+    <p class="lead">Take CPP at 60, 65 or 70? Break-even ages and lifetime totals, side by side.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your numbers</h2>
+      <p class="muted">Figures as of 2026. Verify for the current year. Amounts are monthly, before tax.</p>
+      <div class="row">
+        <label class="field"><span>CPP at 65, per month</span><input type="number" name="cpp65" value="884.13" min="0" step="any"><small>From your CPP statement</small></label>
+        <label class="field"><span>OAS at 65, per month</span><input type="number" name="oas65" value="727.67" min="0" step="any"><small>Full pension</small></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>OAS start age</span><input type="number" name="oasAge" value="65" min="65" max="70" step="any"><small>65 to 70</small></label>
+        <label class="field"><span>Custom CPP start age</span><input type="number" name="customAge" value="67" min="60" max="70" step="any"><small>60 to 70</small></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Plan to age</span><input type="number" name="lifeExp" value="90" min="60" max="110" step="any"><small>Planning age, not a forecast</small></label>
+        <label class="field"><span>Indexation, %</span><input type="number" name="indexation" value="2" min="0" step="any"><small>Yearly increase after start</small></label>
+        <label class="field"><span>Discount rate, %</span><input type="number" name="discount" value="0" min="0" step="any"><small>0 for plain totals</small></label>
+      </div>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <h3>Monthly benefit by start age</h3>
+      <div id="table"></div>
+      <h3>Lifetime totals and break-even ages</h3>
+      <div id="totals"></div>
+      <div id="breaks"></div>
+      <h3>Cumulative income by age</h3>
+      <div class="chart"><canvas id="chart" role="img" aria-label="Line chart of total CPP and OAS received by each age for CPP starting at 60, 65, 70 and a custom age"></canvas></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>CPP is cut by <code>0.6%</code> for each month you start it before 65, down to 36% less at 60. Each month after 65 adds <code>0.7%</code>, up to 42% more at 70. So a pension of 1,000 at 65 becomes <code>1000 x (1 - 0.006 x 60) = 640</code> at 60 and <code>1000 x (1 + 0.007 x 60) = 1,420</code> at 70.</p>
+    <p>OAS is different: it starts between 65 and 70, and each month you defer past 65 adds <code>0.6%</code>, so 36% more at 70. CPP and OAS are separate choices.</p>
+    <p>The lifetime total adds up every monthly payment from the start age to the planning age. Indexation raises each payment by the yearly rate after it starts. A discount rate turns each payment into a value at age 65, so later money counts for less.</p>
+    <p>A break-even age is the first age where the later start has paid as much in total as the earlier start. It compares CPP only, because OAS is paid the same way under each CPP choice.</p>
+    <p>Limits: this ignores income tax, the OAS clawback for higher incomes, the CPP drop-out rules and any survivor benefits. Figures are editable; verify them for the current year with My Service Canada Account.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/cpp-oas-timing">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

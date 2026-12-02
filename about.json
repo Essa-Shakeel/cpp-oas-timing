@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Monthly CPP at 60, 65, 70 or any age, with the 0.6% and 0.7% monthly adjustments",
+    "OAS deferral from 65 to 70 at 0.6% per month",
+    "Cumulative income chart by age for each start option",
+    "Break-even age where a later CPP start catches up",
+    "Optional indexation and discount rate"
+  ],
+  "how": "CPP starting at age `a` pays `CPP65 x (1 - 0.006 x months early)` before 65 or `CPP65 x (1 + 0.007 x months late)` after 65. OAS deferral pays `OAS65 x (1 + 0.006 x months late)`. The lifetime total sums each monthly payment to the planning age, and the break-even is the first month where the later start's running total reaches the earlier one's.",
+  "topics": ["cpp", "oas", "retirement-planning", "canada", "personal-finance"]
+}

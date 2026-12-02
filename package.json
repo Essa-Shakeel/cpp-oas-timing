@@ -1,0 +1,14 @@
+{
+  "name": "cpp-oas-timing",
+  "version": "1.0.0",
+  "description": "Take CPP at 60, 65 or 70? Break-even ages and lifetime totals, side by side.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/cpp-oas-timing/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}
